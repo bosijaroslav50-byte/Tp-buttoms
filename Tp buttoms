@@ -3,14 +3,18 @@ local player = game.Players.LocalPlayer
 local pos1 = nil
 local pos2 = nil
 
+local tweenSpeed = 2 -- скорость полёта (меньше = быстрее, больше = медленнее)
+
+local TweenService = game:GetService("TweenService")
+
 local gui = Instance.new("ScreenGui")
 gui.Parent = player.PlayerGui
 
 
 local function createButton(text, y)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(0, 180, 0, 45)
-	b.Position = UDim2.new(0, 20, 0, y)
+	b.Size = UDim2.new(0, 220, 0, 50)
+	b.Position = UDim2.new(0.5, -110, 0, y)
 	b.Text = text
 	b.Parent = gui
 	return b
@@ -18,9 +22,29 @@ end
 
 
 local save1 = createButton("Сохранить позицию 1", 80)
-local save2 = createButton("Сохранить позицию 2", 130)
-local tp1 = createButton("ТП на позицию 1", 180)
-local tp2 = createButton("ТП на позицию 2", 230)
+local save2 = createButton("Сохранить позицию 2", 140)
+local tp1 = createButton("Полет на позицию 1", 200)
+local tp2 = createButton("Полет на позицию 2", 260)
+
+
+local function flyTo(position)
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") and position then
+		
+		local info = TweenInfo.new(
+			tweenSpeed,
+			Enum.EasingStyle.Linear
+		)
+
+		local tween = TweenService:Create(
+			char.HumanoidRootPart,
+			info,
+			{CFrame = position}
+		)
+
+		tween:Play()
+	end
+end
 
 
 save1.MouseButton1Click:Connect(function()
@@ -42,16 +66,10 @@ end)
 
 
 tp1.MouseButton1Click:Connect(function()
-	local char = player.Character
-	if char and char:FindFirstChild("HumanoidRootPart") and pos1 then
-		char.HumanoidRootPart.CFrame = pos1
-	end
+	flyTo(pos1)
 end)
 
 
 tp2.MouseButton1Click:Connect(function()
-	local char = player.Character
-	if char and char:FindFirstChild("HumanoidRootPart") and pos2 then
-		char.HumanoidRootPart.CFrame = pos2
-	end
+	flyTo(pos2)
 end)
