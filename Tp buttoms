@@ -1,0 +1,57 @@
+local player = game.Players.LocalPlayer
+
+local pos1 = nil
+local pos2 = nil
+
+local gui = Instance.new("ScreenGui")
+gui.Parent = player.PlayerGui
+
+
+local function createButton(text, y)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0, 180, 0, 45)
+	b.Position = UDim2.new(0, 20, 0, y)
+	b.Text = text
+	b.Parent = gui
+	return b
+end
+
+
+local save1 = createButton("Сохранить позицию 1", 80)
+local save2 = createButton("Сохранить позицию 2", 130)
+local tp1 = createButton("ТП на позицию 1", 180)
+local tp2 = createButton("ТП на позицию 2", 230)
+
+
+save1.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") then
+		pos1 = char.HumanoidRootPart.CFrame
+		save1.Text = "Позиция 1 сохранена"
+	end
+end)
+
+
+save2.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") then
+		pos2 = char.HumanoidRootPart.CFrame
+		save2.Text = "Позиция 2 сохранена"
+	end
+end)
+
+
+tp1.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") and pos1 then
+		char.HumanoidRootPart.CFrame = pos1
+	end
+end)
+
+
+tp2.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") and pos2 then
+		char.HumanoidRootPart.CFrame = pos2
+	end
+end)
